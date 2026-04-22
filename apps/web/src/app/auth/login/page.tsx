@@ -22,7 +22,7 @@ export default function LoginPage() {
     if (isSignUp) {
       const { error } = await supabase.auth.signUp({ email, password })
       if (error) setError(error.message)
-      else setMessage("確認メールを送信しました。メールを確認してください。")
+      else setMessage("Confirmation email sent. Please check your inbox.")
     } else {
       const { error } = await supabase.auth.signInWithPassword({ email, password })
       if (error) setError(error.message)
@@ -35,11 +35,11 @@ export default function LoginPage() {
     <div className="min-h-screen flex items-center justify-center p-4">
       <div className="w-full max-w-sm">
         <h1 className="text-3xl font-bold text-center mb-2">Workout Tracker</h1>
-        <p className="text-gray-400 text-center mb-8">筋トレ・食事・体重管理</p>
+        <p className="text-gray-400 text-center mb-8">Workout · Nutrition · Weight Tracking</p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm text-gray-400 mb-1">メールアドレス</label>
+            <label className="block text-sm text-gray-400 mb-1">Email</label>
             <input
               type="email"
               value={email}
@@ -49,7 +49,7 @@ export default function LoginPage() {
             />
           </div>
           <div>
-            <label className="block text-sm text-gray-400 mb-1">パスワード</label>
+            <label className="block text-sm text-gray-400 mb-1">Password</label>
             <input
               type="password"
               value={password}
@@ -67,7 +67,7 @@ export default function LoginPage() {
             disabled={loading}
             className="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-50 rounded-lg py-3 font-semibold transition-colors"
           >
-            {loading ? "処理中..." : isSignUp ? "アカウント作成" : "ログイン"}
+            {loading ? "Processing..." : isSignUp ? "Create Account" : "Sign In"}
           </button>
         </form>
 
@@ -75,7 +75,7 @@ export default function LoginPage() {
           onClick={() => { setIsSignUp(!isSignUp); setError(null) }}
           className="w-full mt-4 text-gray-400 text-sm hover:text-white transition-colors"
         >
-          {isSignUp ? "すでにアカウントをお持ちの方はログイン" : "アカウントを作成"}
+          {isSignUp ? "Already have an account? Sign in" : "Create an account"}
         </button>
       </div>
     </div>

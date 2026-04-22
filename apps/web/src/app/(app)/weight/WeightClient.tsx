@@ -29,22 +29,22 @@ export default function WeightClient({ initialLogs }: { initialLogs: Log[] }) {
 
   return (
     <div className="max-w-md space-y-6">
-      <h1 className="text-2xl font-bold">体重管理</h1>
+      <h1 className="text-2xl font-bold">Weight</h1>
 
       {latest && (
         <div className="bg-gray-900 border border-gray-800 rounded-xl p-6 text-center">
-          <p className="text-sm text-gray-400 mb-1">最新体重</p>
+          <p className="text-sm text-gray-400 mb-1">Latest Weight</p>
           <p className="text-5xl font-bold">{latest} <span className="text-2xl text-gray-400">kg</span></p>
           {diff && (
             <p className={`text-sm mt-2 ${Number(diff) < 0 ? "text-green-400" : "text-red-400"}`}>
-              前回比 {Number(diff) > 0 ? "+" : ""}{diff} kg
+              {Number(diff) > 0 ? "+" : ""}{diff} kg from last
             </p>
           )}
         </div>
       )}
 
       <div className="bg-gray-900 border border-gray-800 rounded-xl p-5">
-        <label className="block text-sm text-gray-400 mb-2">体重を記録 (kg)</label>
+        <label className="block text-sm text-gray-400 mb-2">Log Weight (kg)</label>
         <div className="flex gap-3">
           <input
             type="number"
@@ -59,7 +59,7 @@ export default function WeightClient({ initialLogs }: { initialLogs: Log[] }) {
             disabled={saving || !weight}
             className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 rounded-lg px-5 py-3 font-medium transition-colors"
           >
-            {saving ? "..." : "記録"}
+            {saving ? "..." : "Log"}
           </button>
         </div>
       </div>
@@ -69,7 +69,7 @@ export default function WeightClient({ initialLogs }: { initialLogs: Log[] }) {
           {logs.map((log) => (
             <div key={log.id} className="flex justify-between items-center px-5 py-3">
               <span className="text-gray-400 text-sm">
-                {new Date(log.recorded_at).toLocaleDateString("ja-JP")}
+                {new Date(log.recorded_at).toLocaleDateString("en-US")}
               </span>
               <span className="font-semibold">{log.weight_kg} kg</span>
             </div>
