@@ -5,3 +5,4 @@ dist
 .env
 .env.local
 .expo
+.claude/settings.local.json
