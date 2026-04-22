@@ -66,12 +66,12 @@ export default function NewWorkoutPage() {
 
   return (
     <div className="max-w-2xl space-y-6">
-      <h1 className="text-2xl font-bold">ワークアウトを記録</h1>
+      <h1 className="text-2xl font-bold">Log Workout</h1>
 
       <div className="bg-gray-900 border border-gray-800 rounded-xl p-5 space-y-4">
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm text-gray-400 mb-1">日付</label>
+            <label className="block text-sm text-gray-400 mb-1">Date</label>
             <input
               type="date"
               value={date}
@@ -80,7 +80,7 @@ export default function NewWorkoutPage() {
             />
           </div>
           <div>
-            <label className="block text-sm text-gray-400 mb-1">時間（分）</label>
+            <label className="block text-sm text-gray-400 mb-1">Duration (min)</label>
             <input
               type="number"
               value={duration}
@@ -91,7 +91,7 @@ export default function NewWorkoutPage() {
           </div>
         </div>
         <div>
-          <label className="block text-sm text-gray-400 mb-1">メモ</label>
+          <label className="block text-sm text-gray-400 mb-1">Notes</label>
           <textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
@@ -108,7 +108,7 @@ export default function NewWorkoutPage() {
               <input
                 value={ex.name}
                 onChange={(e) => updateExerciseName(ei, e.target.value)}
-                placeholder="種目名（例: ベンチプレス）"
+                placeholder="Exercise name (e.g. Bench Press)"
                 className="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500 font-medium"
               />
               {exercises.length > 1 && (
@@ -124,8 +124,8 @@ export default function NewWorkoutPage() {
             <div className="space-y-2">
               <div className="grid grid-cols-12 gap-2 text-xs text-gray-500 px-1">
                 <span className="col-span-1">SET</span>
-                <span className="col-span-5">重量 (kg)</span>
-                <span className="col-span-5">回数</span>
+                <span className="col-span-5">Weight (kg)</span>
+                <span className="col-span-5">Reps</span>
               </div>
               {ex.sets.map((s, si) => (
                 <div key={si} className="grid grid-cols-12 gap-2 items-center">
@@ -161,7 +161,7 @@ export default function NewWorkoutPage() {
               onClick={() => addSet(ei)}
               className="mt-3 text-sm text-blue-400 hover:text-blue-300 transition-colors"
             >
-              + セットを追加
+              + Add Set
             </button>
           </div>
         ))}
@@ -170,7 +170,7 @@ export default function NewWorkoutPage() {
           onClick={addExercise}
           className="w-full border border-dashed border-gray-700 hover:border-gray-500 rounded-xl py-3 text-sm text-gray-400 hover:text-gray-200 transition-colors"
         >
-          + 種目を追加
+          + Add Exercise
         </button>
       </div>
 
@@ -179,14 +179,14 @@ export default function NewWorkoutPage() {
           onClick={() => router.back()}
           className="flex-1 border border-gray-700 hover:border-gray-500 rounded-lg py-3 text-sm font-medium text-gray-400 hover:text-white transition-colors"
         >
-          キャンセル
+          Cancel
         </button>
         <button
           onClick={handleSave}
           disabled={saving}
           className="flex-1 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 rounded-lg py-3 text-sm font-medium transition-colors"
         >
-          {saving ? "保存中..." : "保存する"}
+          {saving ? "Saving..." : "Save"}
         </button>
       </div>
     </div>

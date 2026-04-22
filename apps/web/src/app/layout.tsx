@@ -6,7 +6,7 @@ const geist = Geist({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Workout Tracker",
-  description: "筋トレ・食事・体重管理アプリ",
+  description: "Workout, nutrition, and weight tracking app",
 };
 
 export default function RootLayout({
@@ -15,7 +15,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ja">
+    <html lang="en">
       <body className={`${geist.className} bg-gray-950 text-white min-h-screen`}>
         {children}
       </body>

@@ -6,11 +6,11 @@ import { createClient } from "@/lib/supabase/client"
 import { useRouter } from "next/navigation"
 
 const navItems = [
-  { href: "/dashboard", label: "ダッシュボード", icon: "🏠" },
-  { href: "/workouts", label: "ワークアウト", icon: "💪" },
-  { href: "/nutrition", label: "食事", icon: "🥗" },
-  { href: "/weight", label: "体重", icon: "⚖️" },
-  { href: "/trainer", label: "AIトレーナー", icon: "🤖" },
+  { href: "/dashboard", label: "Dashboard", icon: "🏠" },
+  { href: "/workouts", label: "Workouts", icon: "💪" },
+  { href: "/nutrition", label: "Nutrition", icon: "🥗" },
+  { href: "/weight", label: "Weight", icon: "⚖️" },
+  { href: "/trainer", label: "AI Trainer", icon: "🤖" },
 ]
 
 export default function Sidebar() {
@@ -55,7 +55,7 @@ export default function Sidebar() {
           className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-400 hover:bg-gray-800 hover:text-white transition-colors"
         >
           <span>🚪</span>
-          ログアウト
+          Sign Out
         </button>
       </div>
     </aside>
