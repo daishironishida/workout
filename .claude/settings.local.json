@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Claude_Preview__preview_start",
+      "Bash(ps -p 31938 -o pid,ppid,command)"
+    ]
+  }
+}
